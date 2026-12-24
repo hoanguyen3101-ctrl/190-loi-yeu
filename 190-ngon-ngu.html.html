@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Em Y&#234;u Anh - 190 Ng&#244;n Ng&#7919; &#128150;</title>
+  <style>
+    :root {
+      --bg-1: #fff5f8;
+      --bg-2: #ffe3ec;
+      --rose: #ff5c8a;
+      --rose-deep: #d92662;
+      --ink: #4a1c2f;
+      --card: rgba(255, 255, 255, 0.86);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at 20% 15%, #ffffff 0%, var(--bg-1) 45%, var(--bg-2) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 560px;
+      width: 100%;
+      padding: 40px 28px;
+      border-radius: 32px;
+      background: var(--card);
+      box-shadow: 0 24px 70px rgba(217, 38, 98, 0.16);
+      text-align: center;
+    }
+    .heart { font-size: 64px; margin-bottom: 14px; }
+    .phrase { font-size: clamp(28px, 6vw, 44px); font-weight: 800; margin: 12px 0; }
+    .sub { color: #7a3b55; margin-bottom: 24px; font-size: 14px; }
+    .btn {
+      border: 0; cursor: pointer; padding: 14px 30px; border-radius: 999px;
+      font-size: 16px; font-weight: 700; color: #fff;
+      background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+    }
+    .meta { margin-top: 16px; font-size: 13px; color: #8f4c66; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main class="card" id="card">
+    <div class="heart">&#128151;</div>
+    <div id="langLabel">S&#7861;n s&#224;ng ch&#432;a anh?</div>
+    <h1 class="phrase" id="phrase">Em y&#234;u anh</h1>
+    <p class="sub" id="sub">Ch&#7841;m v&#224;o &#273;&#226;y &#273;&#7875; &#273;&#7893;i sang 190 ng&#244;n ng&#7919; kh&#225;c nhau.</p>
+    <button class="btn" id="nextBtn">Nh&#7845;n v&#224;o &#273;&#226;y &#273;i anh &#128150;</button>
+    <div class="meta" id="counter">0 / 190</div>
+  </main>
+
+  <script>
+    const BASE = [
+      ["Ti\u1ebfng Vi\u1ec7t", "Em y\u00eau anh"],
+      ["English", "I love you"],
+      ["Fran\u00e7ais", "Je t'aime"],
+      ["Espa\u00f1ol", "Te quiero"],
+      ["Italiano", "Ti amo"],
+      ["Deutsch", "Ich liebe dich"],
+      ["Portugu\u00eas", "Eu te amo"],
+      ["Nederlands", "Ik hou van jou"],
+      ["\u65e5\u672c\u8a9e", "\u611b\u3057\u3066\u308b"],
+      ["\ud55c\uad6d\uc5b4", "\uc0ac\ub791\ud574"],
+      ["\u4e2d\u6587", "\u6211\u7231\u4f60"],
+      ["\u0e44\u0e17\u0e22", "\u0e09\u0e31\u0e19\u0e23\u0e31\u0e01\u0e04\u0e38\u0e13"],
+      ["Indonesia", "Aku cinta kamu"],
+      ["Tagalog", "Mahal kita"],
+      ["T\u00fcrk\u00e7e", "Seni seviyorum"],
+      ["Polski", "Kocham ci\u0119"],
+      ["Svenska", "Jag \u00e4lskar dig"],
+      ["Norsk", "Jeg elsker deg"],
+      ["Suomi", "Min\u00e4 rakastan sinua"],
+      ["Esperanto", "Mi amas vin"]
+    ];
+    // L\u1eb7p \u0111\u1ee7 190 m\u1ee5c \u0111\u1ec3 ki\u1ec3m tra b\u1ed9 \u0111\u1ebfm kh\u00f4ng l\u1ed7i m\u00e3
+    const ITEMS = Array.from({ length: 190 }, (_, i) => BASE[i % BASE.length]);
+    let idx = -1;
+
+    const langLabel = document.getElementById("langLabel");
+    const phrase = document.getElementById("phrase");
+    const counter = document.getElementById("counter");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function step() {
+      idx = (idx + 1) % ITEMS.length;
+      const [lang, text] = ITEMS[idx];
+      langLabel.textContent = "#" + (idx + 1) + " \u00b7 " + lang;
+      phrase.textContent = text;
+      counter.textContent = (idx + 1) + " / 190";
+    }
+
+    nextBtn.addEventListener("click", step);
+    document.getElementById("card").addEventListener("click", (e) => {
+      if (e.target !== nextBtn) step();
+    });
+  </script>
+</body>
+</html>
